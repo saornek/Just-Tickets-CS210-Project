@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Customer {
 
-    public Customer(){}
+    public Customer(String name){}
 
     // Effects: Returns the list of the customer's registered events.
     public ArrayList<Event> getRegisteredEvents() {
@@ -20,4 +20,9 @@ public class Customer {
     // Modifies: this.registeredEventsList and event
     // Effects: Removes the given event to the list of registered events.
     public void unregisterFromEvent(Event event){}
+
+    // Effects: Return unique ID for created for organizer object
+    public String getID() {
+        return "";
+    }  
 }

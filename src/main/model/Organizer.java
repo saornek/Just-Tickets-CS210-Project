@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Organizer {
 
-    public Organizer() {}
+    public Organizer(String name) {}
 
     // Modifies: this.CreatedEventsList
     // Effects: Creates an event object with the given parameters and
@@ -22,5 +22,10 @@ public class Organizer {
     // Effects: Returns the list of the organizer's created events.
     public ArrayList<Event> viewOrganizedEvents() {
         return null;
+    }
+
+    // Effects: Return unique ID for created for organizer object
+    public String getID() {
+        return "";
     }
 }
