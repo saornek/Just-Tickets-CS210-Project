@@ -24,7 +24,9 @@ public class Event {
     }
 
     // Effects: Returns the event name.
-    public void getName() {}
+    public String getName() {
+        return "";
+    }
 
     // Requires: location != null
     // Modifies: this.location
@@ -39,7 +41,7 @@ public class Event {
     // Requires: capacity >= 0 && capacity <= customers.size()
     // Modifies: this.capacity
     // Effects: Sets the maximum number of customers who can attend the event.
-    public void changeCapacity(int capacity) {}
+    public void setCapacity(int capacity) {}
 
     // Effects: Returns the maximum number of customers allowed for the event.
     public int getCapacity() {
