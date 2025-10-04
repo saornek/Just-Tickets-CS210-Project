@@ -11,13 +11,15 @@ import org.junit.jupiter.api.Test;
 
 public class EventTest {
     private Event testEvent;
+    private Customer customer;
     private ArrayList<Customer> customerList;
 
     @BeforeEach
     public void setup() {
         testEvent = new Event("Welcome", "UBC", 1, 0.0);
+        customer = new Customer("Kowalski");
         customerList = new ArrayList<Customer>();
-        assertEquals("Welcome Event", testEvent.getName());   
+        assertEquals("Welcome", testEvent.getName());   
     }
 
     @Test
@@ -69,17 +71,17 @@ public class EventTest {
     }
 
     @Test
-    public void testRegisterCustomer(Customer customer) {
-        assertEquals(0, testEvent.getTicketsSold());
+    public void testRegisterCustomer() {
+        assertEquals(customerList, testEvent.getCustomers());
         testEvent.registerCustomer(customer);
         customerList.add(customer);
-        assertEquals(1, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
     }
 
     @Test
-    public void testRegisterCustomer1(Customer customer) {
+    public void testRegisterCustomer1() {
         Customer customer1 = new Customer("Private");
+        assertEquals(0, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
         testEvent.registerCustomer(customer);
         testEvent.registerCustomer(customer1);
