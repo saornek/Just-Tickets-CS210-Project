@@ -20,6 +20,7 @@ public class EventTest {
         customer = new Customer("Kowalski");
         customerList = new ArrayList<Customer>();
         assertEquals("Welcome", testEvent.getName());   
+
     }
 
     @Test
@@ -88,6 +89,38 @@ public class EventTest {
         customerList.add(customer);
         customerList.add(customer1);
         assertEquals(2, testEvent.getTicketsSold());
+        assertEquals(customerList, testEvent.getCustomers());
+    }
+
+    @Test
+    public void testUnregisterCustomer() {
+        assertEquals(customerList, testEvent.getCustomers());
+        testEvent.unregisterCustomer(customer);
+        customerList.remove(customer);
+        assertEquals(customerList, testEvent.getCustomers());
+    }
+
+    @Test
+    public void testUnregisterCustomer1() {
+        Customer customer1 = new Customer("Private");
+        Customer customer2 = new Customer("Gloria");
+
+        testEvent.registerCustomer(customer);
+        testEvent.registerCustomer(customer1);
+        testEvent.registerCustomer(customer2);
+
+        customerList.add(customer);
+        customerList.add(customer1);
+        customerList.add(customer2);
+
+        assertEquals(3, testEvent.getTicketsSold());
+        assertEquals(customerList, testEvent.getCustomers());
+
+        testEvent.unregisterCustomer(customer);
+        testEvent.unregisterCustomer(customer1);
+        customerList.remove(customer);
+        customerList.remove(customer1);
+        assertEquals(1, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
     }
 
