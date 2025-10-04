@@ -9,11 +9,11 @@ public class Organizer {
     // Modifies: this.CreatedEventsList
     // Effects: Creates an event object with the given parameters and
     // add the event to the list of the customer's registered events.
-    public void createEvent(String name, String location, int Capacity, double price) {}
+    public void createEvent(String name, String location, int capacity, double price) {}
 
     // Modifies: event
     // Effects: Changes an event object with the given parameters.
-    public void editEvent(Event event, String name, String location, int Capacity, double price){}
+    public void editEvent(Event event, String name, String location, int capacity, double price){}
 
     // Modifies: this.CreatedEventsList
     // Effects: Returns the list of the customer's registered events.
