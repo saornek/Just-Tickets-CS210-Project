@@ -108,5 +108,12 @@ public class Event {
         ticketPrice = price;
     }
 
-
+    // Effects: Returns a tring representation of the event details for UI,
+    //          including its name, location, capacity, and ticket price.
+    @Override
+    public String toString() {
+        return eventName + " @ " + eventLocation + 
+               " (Capacity: " + eventCapacity + 
+               ", Price: $" + String.format("%.2f", ticketPrice) + ")";
+    }
 }

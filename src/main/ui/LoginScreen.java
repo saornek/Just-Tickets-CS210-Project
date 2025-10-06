@@ -119,7 +119,7 @@ public class LoginScreen extends JFrame {
 
         // Move onto new screen.
         User user = usersByName.get(username);
-        ThirdScreen screen = new ThirdScreen(user);
+        ThirdScreen screen = new ThirdScreen(user, this);
         screen.setVisible(true);
         this.dispose();
     }
