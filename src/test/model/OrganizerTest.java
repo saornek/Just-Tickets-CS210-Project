@@ -7,9 +7,6 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Event;
-import model.Organizer;
-
 public class OrganizerTest {
     private Organizer organizer;
     private Event exampleEvent;
@@ -17,7 +14,7 @@ public class OrganizerTest {
 
 
     @BeforeEach
-    public void setup(){
+    public void setup() {
         organizer = new Organizer("Kowalski");
         exampleEvent = new Event("Event", "UBC", 1, 0.0);
         orgEventList = new ArrayList<Event>();
@@ -64,7 +61,7 @@ public class OrganizerTest {
     }
 
     @Test
-    public void testEditEvent(){
+    public void testEditEvent() {
         assertEquals("Event", exampleEvent.getName());
         assertEquals("UBC", exampleEvent.getEventLocation());
         assertEquals(1, exampleEvent.getCapacity());
@@ -79,7 +76,7 @@ public class OrganizerTest {
     }
 
     @Test
-    public void testEditEventReverse (){
+    public void testEditEventReverse() {
         assertEquals("Event", exampleEvent.getName());
         assertEquals("UBC", exampleEvent.getEventLocation());
         assertEquals(1, exampleEvent.getCapacity());
@@ -94,7 +91,7 @@ public class OrganizerTest {
     }
 
     @Test
-    public void testCancelEvent(){
+    public void testCancelEvent() {
         assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
 
         organizer.cancelEvent(organizer.viewOrganizedEvents().get(0));
@@ -104,7 +101,7 @@ public class OrganizerTest {
     }
 
     @Test
-    public void testCancelOneEvent(){
+    public void testCancelOneEvent() {
         Event newEvent = new Event("Events", "Downtown", 1, 0.0);
         Event newEvent1 = new Event("Event 2", "Airport", 1, 0.0);
 

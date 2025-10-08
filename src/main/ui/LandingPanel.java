@@ -1,4 +1,5 @@
 // Lets user choose Organizer or Attendee before login.
+
 package ui;
 
 import javax.swing.*;
@@ -17,11 +18,17 @@ public class LandingPanel extends JPanel {
 
         JButton organizerButton = new JButton("Organizer");
         organizerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        organizerButton.addActionListener(e -> { state.pendingRole = AppState.Role.ORGANIZER;  app.showPage(JustTicketsMain.LOGIN); });
+        organizerButton.addActionListener(e -> {
+            state.pendingRole = AppState.Role.ORGANIZER;
+            app.showPage(JustTicketsMain.LOGIN);
+        });
 
         JButton attendeeButton = new JButton("Attendee");
         attendeeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        attendeeButton.addActionListener(e -> { state.pendingRole = AppState.Role.ATTENDEE; app.showPage(JustTicketsMain.LOGIN); });
+        attendeeButton.addActionListener(e -> {
+            state.pendingRole = AppState.Role.ATTENDEE; 
+            app.showPage(JustTicketsMain.LOGIN); 
+        });
 
         center.add(Box.createVerticalStrut(24));
         center.add(organizerButton);

@@ -14,7 +14,7 @@ public class CustomerTest {
 
 
     @BeforeEach
-    public void setup(){
+    public void setup() {
         exampleCustomer = new Customer("Private");
         exampleEvent = new Event("Event", "UBC", 1, 0.0);
         registeredEventsList = new ArrayList<Event>();
@@ -22,7 +22,7 @@ public class CustomerTest {
     }
 
     @Test
-    public void testRegisterEvent(){
+    public void testRegisterEvent() {
         assertEquals(registeredEventsList, exampleCustomer.getRegisteredEvents());
         exampleCustomer.registerToEvent(exampleEvent);
         registeredEventsList.add(exampleEvent);
@@ -30,7 +30,7 @@ public class CustomerTest {
     }
 
     @Test
-    public void testRegisterMultipleEvents(){
+    public void testRegisterMultipleEvents() {
         Event newEvent = new Event("Events", "Downtown", 1, 0.0); 
 
         exampleCustomer.registerToEvent(exampleEvent);
@@ -40,8 +40,8 @@ public class CustomerTest {
         assertEquals(registeredEventsList, exampleCustomer.getRegisteredEvents());
     }
 
-     @Test
-    public void testUnregisterEvent(){
+    @Test
+    public void testUnregisterEvent() {
         exampleCustomer.registerToEvent(exampleEvent);
         registeredEventsList.add(exampleEvent);
         assertEquals(registeredEventsList, exampleCustomer.getRegisteredEvents());
@@ -52,7 +52,7 @@ public class CustomerTest {
     }
 
     @Test
-    public void testunRegisterMultipleEvents(){
+    public void testunRegisterMultipleEvents() {
         Event newEvent = new Event("Events", "Downtown", 1, 0.0); 
 
         exampleCustomer.registerToEvent(exampleEvent);

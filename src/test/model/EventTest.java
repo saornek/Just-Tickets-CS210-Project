@@ -24,14 +24,14 @@ public class EventTest {
     }
 
     @Test
-    public void testSetEventName(){
+    public void testSetEventName() {
         assertEquals("Welcome", testEvent.getName());  
         testEvent.setEventName("Welcome Event!");  
         assertEquals("Welcome Event!", testEvent.getName());
     }
 
     @Test
-    public void testSetEventName1(){
+    public void testSetEventName1() {
         assertEquals("Welcome", testEvent.getName());  
         testEvent.setEventName("Welcome Event");  
         assertEquals("Welcome Event", testEvent.getName());
@@ -40,14 +40,14 @@ public class EventTest {
     }
 
     @Test
-    public void testSetEventLocation(){
+    public void testSetEventLocation() {
         assertEquals("UBC", testEvent.getEventLocation());  
         testEvent.setEventLocation("Nitobe Garden");  
         assertEquals("Nitobe Garden", testEvent.getEventLocation());
     }
 
     @Test
-    public void testSetEventLocation1(){
+    public void testSetEventLocation1() {
         testEvent.setEventLocation("Nitobe Garden");  
         assertEquals("Nitobe Garden", testEvent.getEventLocation());
         testEvent.setEventLocation("IKB");  
@@ -55,14 +55,14 @@ public class EventTest {
     }
 
     @Test
-    public void testChangeCapacity(){
+    public void testChangeCapacity() {
         assertEquals(1, testEvent.getCapacity());  
         testEvent.setCapacity(10);  
         assertEquals(10, testEvent.getCapacity());  
     }
 
     @Test
-    public void testChangeCapacity1(){
+    public void testChangeCapacity1() {
         testEvent.setCapacity(10);  
         assertEquals(10, testEvent.getCapacity());  
         testEvent.setCapacity(0);  
@@ -152,14 +152,14 @@ public class EventTest {
     }
 
     @Test
-    public void testSetTicketPrice(){
+    public void testSetTicketPrice() {
         assertEquals(0.0, testEvent.getTicketPrice());
         testEvent.setTicketPrice(1);
         assertEquals(1.0, testEvent.getTicketPrice());
     }
 
     @Test
-    public void testSetTicketPrice1(){
+    public void testSetTicketPrice1() {
         testEvent.setTicketPrice(1);
         assertEquals(1.0, testEvent.getTicketPrice());
         testEvent.setTicketPrice(0);

@@ -1,4 +1,5 @@
 // A Simple Login: type a name, go to your dashboard depending on role.
+
 package ui;
 
 import javax.swing.*;
@@ -27,7 +28,8 @@ public class LoginPanel extends JPanel {
         back.addActionListener(e -> app.showPage(JustTicketsMain.LANDING));
         go.addActionListener(e -> onLogin(app, state));
 
-        buttons.add(back); buttons.add(go);
+        buttons.add(back); 
+        buttons.add(go);
         add(buttons, BorderLayout.SOUTH);
     }
 

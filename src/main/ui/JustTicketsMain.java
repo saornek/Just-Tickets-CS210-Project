@@ -1,4 +1,5 @@
 // Initializes the Project
+
 package ui;
 
 import javax.swing.*;
@@ -41,8 +42,12 @@ public class JustTicketsMain extends JFrame {
 
     public void showPage(String name) {
         layout.show(panel, name);
-        if (ORG.equals(name)) organizerPage.refreshAll();
-        if (ATT.equals(name)) attendeePage.refreshAll();
+        if (ORG.equals(name)) {
+            organizerPage.refreshAll();
+        }
+        if (ATT.equals(name)) {
+            attendeePage.refreshAll();
+        } 
     }
 
     public static void main(String[] args) {

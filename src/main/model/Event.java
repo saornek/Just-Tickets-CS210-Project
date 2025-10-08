@@ -97,7 +97,7 @@ public class Event {
     }
 
     // Effect: Returns the current ticket price
-    public Double getTicketPrice(){
+    public Double getTicketPrice() {
         return ticketPrice;
     }
 
@@ -112,8 +112,8 @@ public class Event {
     //          including its name, location, capacity, and ticket price.
     @Override
     public String toString() {
-        return eventName + " @ " + eventLocation + 
-               " (Capacity: " + eventCapacity + 
-               ", Price: $" + String.format("%.2f", ticketPrice) + ")";
+        return eventName + " @ " + eventLocation 
+            +  " (Capacity: " + eventCapacity 
+            +  ", Price: $" + String.format("%.2f", ticketPrice) + ")";
     }
 }

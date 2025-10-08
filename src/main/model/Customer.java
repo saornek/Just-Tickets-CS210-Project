@@ -8,7 +8,7 @@ public class Customer {
     private final String userID;
     private ArrayList<Event> eventList;
 
-    public Customer(String name){
+    public Customer(String name) {
         customerName = name;
         userID = UUID.randomUUID().toString();
         eventList = new ArrayList<Event>();
@@ -30,7 +30,7 @@ public class Customer {
     // Requires: event != null
     // Modifies: this.registeredEventsList and event
     // Effects: Removes the given event to the list of registered events.
-    public void unregisterFromEvent(Event event){
+    public void unregisterFromEvent(Event event) {
         event.unregisterCustomer(this);
         eventList.remove(event);
     }

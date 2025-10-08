@@ -24,7 +24,7 @@ public class Organizer {
 
     // Modifies: event
     // Effects: Changes an event object with the given parameters.
-    public void editEvent(Event event, String name, String location, int capacity, double price){
+    public void editEvent(Event event, String name, String location, int capacity, double price) {
         event.setEventName(name);
         event.setEventLocation(location);
         event.setCapacity(capacity);
@@ -33,7 +33,7 @@ public class Organizer {
 
     // Modifies: this.CreatedEventsList
     // Effects: Returns the list of the customer's registered events.
-    public void cancelEvent(Event event){
+    public void cancelEvent(Event event) {
         eventList.remove(event);
         event = null;
     }
