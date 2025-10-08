@@ -8,13 +8,14 @@ import java.awt.event.*;
 public class JustTicketsMain extends JFrame {
 
     public JustTicketsMain() {
-        setTitle("Select Role");
+        setTitle("JustTickets");
         setSize(400, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
         // Create a label for the image placeholder
+        // Image not added yet.
         JLabel imageLabel = new JLabel("[Image Placeholder]", SwingConstants.CENTER);
         imageLabel.setPreferredSize(new Dimension(360, 200));
         add(imageLabel, BorderLayout.NORTH);
