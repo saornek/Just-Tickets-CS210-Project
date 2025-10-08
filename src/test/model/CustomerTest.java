@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class CustomerTest {
     private Customer exampleCustomer;
@@ -18,6 +18,7 @@ public class CustomerTest {
         exampleCustomer = new Customer("Private");
         exampleEvent = new Event("Event", "UBC", 1, 0.0);
         registeredEventsList = new ArrayList<Event>();
+        assertEquals("Private", exampleCustomer.getName());
     }
 
     @Test

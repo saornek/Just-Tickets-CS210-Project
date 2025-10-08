@@ -11,13 +11,16 @@ import org.junit.jupiter.api.Test;
 
 public class EventTest {
     private Event testEvent;
+    private Customer customer;
     private ArrayList<Customer> customerList;
 
     @BeforeEach
     public void setup() {
         testEvent = new Event("Welcome", "UBC", 1, 0.0);
+        customer = new Customer("Kowalski");
         customerList = new ArrayList<Customer>();
-        assertEquals("Welcome Event", testEvent.getName());   
+        assertEquals("Welcome", testEvent.getName());   
+
     }
 
     @Test
@@ -69,23 +72,55 @@ public class EventTest {
     }
 
     @Test
-    public void testRegisterCustomer(Customer customer) {
-        assertEquals(0, testEvent.getTicketsSold());
+    public void testRegisterCustomer() {
+        assertEquals(customerList, testEvent.getCustomers());
         testEvent.registerCustomer(customer);
         customerList.add(customer);
-        assertEquals(1, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
     }
 
     @Test
-    public void testRegisterCustomer1(Customer customer) {
+    public void testRegisterCustomer1() {
         Customer customer1 = new Customer("Private");
+        assertEquals(0, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
         testEvent.registerCustomer(customer);
         testEvent.registerCustomer(customer1);
         customerList.add(customer);
         customerList.add(customer1);
         assertEquals(2, testEvent.getTicketsSold());
+        assertEquals(customerList, testEvent.getCustomers());
+    }
+
+    @Test
+    public void testUnregisterCustomer() {
+        assertEquals(customerList, testEvent.getCustomers());
+        testEvent.unregisterCustomer(customer);
+        customerList.remove(customer);
+        assertEquals(customerList, testEvent.getCustomers());
+    }
+
+    @Test
+    public void testUnregisterCustomer1() {
+        Customer customer1 = new Customer("Private");
+        Customer customer2 = new Customer("Gloria");
+
+        testEvent.registerCustomer(customer);
+        testEvent.registerCustomer(customer1);
+        testEvent.registerCustomer(customer2);
+
+        customerList.add(customer);
+        customerList.add(customer1);
+        customerList.add(customer2);
+
+        assertEquals(3, testEvent.getTicketsSold());
+        assertEquals(customerList, testEvent.getCustomers());
+
+        testEvent.unregisterCustomer(customer);
+        testEvent.unregisterCustomer(customer1);
+        customerList.remove(customer);
+        customerList.remove(customer1);
+        assertEquals(1, testEvent.getTicketsSold());
         assertEquals(customerList, testEvent.getCustomers());
     }
 

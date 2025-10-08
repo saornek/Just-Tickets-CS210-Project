@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import model.Event;
+import model.Organizer;
+
 public class OrganizerTest {
     private Organizer organizer;
     private Event exampleEvent;
@@ -18,27 +21,46 @@ public class OrganizerTest {
         organizer = new Organizer("Kowalski");
         exampleEvent = new Event("Event", "UBC", 1, 0.0);
         orgEventList = new ArrayList<Event>();
-        orgEventList.add(exampleEvent);
+
+        organizer.createEvent("Event", "UBC", 1, 0.0); // Creat an example event to use in all situations.
+        orgEventList.add(exampleEvent); // Copy of the created example event. For Tests.
+
+        assertEquals("Kowalski", organizer.getName()); // Test of working constructor.
     }
 
     @Test
-    public void testCreateEvent() {       
-        Event newEvent = new Event("Events", "Downtown", 1, 0.0); 
-    
-        assertEquals("Event", newEvent.getName());
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+    public void testConstructor() {
+        Organizer testOrganizer = new Organizer("Bob");
+        assertEquals("Bob", testOrganizer.getName());
+    }
+
+    @Test
+    public void testCreateEvents() {
+        Event newEvent;
+        assertEquals(orgEventList.get(0).getName(), organizer.viewOrganizedEvents().get(0).getName());
+        
+        organizer.createEvent("Events", "Downtown", 1, 0.0);
+        newEvent = new Event("Events", "Downtown", 1, 0.0); 
         orgEventList.add(newEvent);
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        
+        assertEquals(orgEventList.get(1).getName(), organizer.viewOrganizedEvents().get(1).getName());
     }
 
     @Test
     public void testCreateMultipleEvents() {        
         Event newEvent = new Event("Events", "Downtown", 1, 0.0);
+        Event partyEvent = new Event("Party", "Pub", 30, 5.51);
 
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        assertEquals(orgEventList.get(0).getName(), organizer.viewOrganizedEvents().get(0).getName());
+        organizer.createEvent("Events", "Downtown", 1, 0.0);
+        organizer.createEvent("Party", "Pub", 30, 5.51);
         orgEventList.add(newEvent);
-        orgEventList.add(exampleEvent);
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        orgEventList.add(partyEvent);
+        assertEquals(3, organizer.viewOrganizedEvents().size());
+        assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
+        assertEquals(orgEventList.get(0).getName(), organizer.viewOrganizedEvents().get(0).getName());
+        assertEquals(orgEventList.get(1).getName(), organizer.viewOrganizedEvents().get(1).getName());
+        assertEquals(orgEventList.get(2).getName(), organizer.viewOrganizedEvents().get(2).getName());
     }
 
     @Test
@@ -58,31 +80,27 @@ public class OrganizerTest {
 
     @Test
     public void testEditEventReverse (){
-        Event newEvent = new Event("Events", "Downtown", 50, 100.56);
+        assertEquals("Event", exampleEvent.getName());
+        assertEquals("UBC", exampleEvent.getEventLocation());
+        assertEquals(1, exampleEvent.getCapacity());
+        assertEquals(0.0, exampleEvent.getTicketPrice());
 
-        assertEquals("Event", newEvent.getName());
-        assertEquals("UBC", newEvent.getEventLocation());
-        assertEquals(50, newEvent.getCapacity());
-        assertEquals(100.56, newEvent.getTicketPrice());
+        organizer.editEvent(exampleEvent, "Event", "UBC", 100, 50.1);
 
-        organizer.editEvent(exampleEvent, "Events", "Downtown", 1, 0.0);
-
-        assertEquals("Events", newEvent.getName());
-        assertEquals("Downtown", newEvent.getEventLocation());
-        assertEquals(1, newEvent.getCapacity());
-        assertEquals(0.0, newEvent.getTicketPrice());
+        assertEquals("Event", exampleEvent.getName());
+        assertEquals("UBC", exampleEvent.getEventLocation());
+        assertEquals(100, exampleEvent.getCapacity());
+        assertEquals(50.1, exampleEvent.getTicketPrice());
     }
 
     @Test
     public void testCancelEvent(){
-        assertEquals("Event", exampleEvent.getName());
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
 
-        organizer.cancelEvent(exampleEvent);
-        exampleEvent = null;
+        organizer.cancelEvent(organizer.viewOrganizedEvents().get(0));
         orgEventList.remove(exampleEvent);
-        assertEquals(null, exampleEvent.getName());
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
+        assertEquals(0, organizer.viewOrganizedEvents().size());
     }
 
     @Test
@@ -94,14 +112,16 @@ public class OrganizerTest {
         organizer.createEvent("Event 2", "Airport", 1, 0.0);
         orgEventList.add(newEvent);
         orgEventList.add(newEvent1);
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
 
-        organizer.cancelEvent(newEvent1);
-        organizer.cancelEvent(exampleEvent);
-        exampleEvent = null;
-        newEvent1 = null;
+        organizer.cancelEvent(organizer.viewOrganizedEvents().get(0));
+        organizer.cancelEvent(organizer.viewOrganizedEvents().get(1));
         orgEventList.remove(exampleEvent);
         orgEventList.remove(newEvent1);
-        assertEquals(orgEventList, organizer.viewOrganizedEvents());
+        assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
+        assertEquals(1, organizer.viewOrganizedEvents().size());
+        assertEquals(orgEventList.get(0).getName(), organizer.viewOrganizedEvents().get(0).getName());
+
+        
     }
 }
