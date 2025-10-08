@@ -32,3 +32,7 @@ I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticke
 * See my registered events, so I can track which ones I've signed up for.
 * Unregister from an event, so that I can cancel my attendance if I change my plans.
 * Sign out in a secure way.
+
+# References
+
+* The structure of the `JustTickets` console application was inspired by the `TellerApp` example from the UBC's CPSC 210 course. The `TellerApp` provided a clear model for implementing a simple console driven interface using Java's `Scanner` class, which guided the development of this project's user interaction flow.
