@@ -28,6 +28,7 @@ public class AppState {
     // Set is a collection that contains no duplicate elements.
     // We should not have duplicate users.
 
+    // Logs in an organizer by name
     public Organizer loginOrganizer(String name) {
         Organizer organizer = null;
         if (organizersByName.containsKey(name)) {
@@ -44,6 +45,7 @@ public class AppState {
         return organizer;
     }
 
+    // Logs in a customer by name
     public Customer loginCustomer(String name) {
         Customer customer = null;
         if (customersByName.containsKey(name)) {
@@ -60,6 +62,7 @@ public class AppState {
         return customer;
     }
 
+    // Adds an event for an organizer
     public void addEvent(Organizer organizer, Event event) {
         List<Event> eventList = orgEvents.get(organizer);
         if (eventList == null) {
@@ -70,6 +73,7 @@ public class AppState {
         ownerByEvent.put(event, organizer);
     }
 
+    // Removes an event from organizer and cancels related registrations.
     public void removeEvent(Organizer organizer, Event event) {
         List<Event> eventList = orgEvents.get(organizer);
         if (eventList != null) {
@@ -82,6 +86,7 @@ public class AppState {
         }
     }
 
+    // Gets a list of events created by an organizer.
     public List<Event> eventsBy(Organizer organizer) {
         List<Event> eventList = orgEvents.get(organizer);
         if (eventList == null) {
@@ -90,7 +95,8 @@ public class AppState {
             return new ArrayList<>(eventList);
         }
     }
-
+    
+    // Gets all events created by all organizers.
     public List<Event> allEvents() {
         List<Event> all = new ArrayList<>();
         for (List<Event> events : orgEvents.values()) {
