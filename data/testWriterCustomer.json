@@ -1,0 +1,20 @@
+{
+    "registeredEvents": [
+        {
+            "registeredCustomers": ["Bob Customer"],
+            "ticketPrice": 75,
+            "eventLocation": "UBC",
+            "eventName": "IKB",
+            "eventCapacity": 500
+        },
+        {
+            "registeredCustomers": ["Bob Customer"],
+            "ticketPrice": 50,
+            "eventLocation": "Vancouver",
+            "eventName": "Tech Expo",
+            "eventCapacity": 300
+        }
+    ],
+    "userID": "7014f4b2-c8bd-468a-b18d-f31b6a8e3353",
+    "customerName": "Bob Customer"
+}
