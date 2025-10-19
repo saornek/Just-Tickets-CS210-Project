@@ -23,6 +23,7 @@ I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticke
 * Cancel an event, so that it's no longer available for registration.
 * View all my created events so that I can see what's currently active.
 * Sign out in a secure way.
+* I want to save all events I have created to file so that I can access them the next time I use the application.
 
 **As an Attendee, I want to**
 * Log in using my credentials, so that I can view and register events.
@@ -32,6 +33,7 @@ I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticke
 * See my registered events, so I can track which ones I've signed up for.
 * Unregister from an event, so that I can cancel my attendance if I change my plans.
 * Sign out in a secure way.
+* I want to load previously registered events from file so that I can resume from where I left off.
 
 # References
 
