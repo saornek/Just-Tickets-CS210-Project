@@ -3,11 +3,24 @@ package model;
 import java.util.ArrayList;
 import java.util.UUID;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * This is an example:
+ * Represents an future event customer
+ * This class models the key tasks of an event customer such as
+ * creating/editing/cancelling an event and viewing already organized events.
+ */
+
 public class Customer {
     private String customerName;
     private final String userID;
     private ArrayList<Event> eventList;
 
+    // Customer: Initializes an Customer with given name.
+    //          creates a random user ID for customer,
+    //          creates an empty registered event list 
     public Customer(String name) {
         customerName = name;
         userID = UUID.randomUUID().toString();
@@ -44,4 +57,19 @@ public class Customer {
     public String getName() {
         return customerName;
     }  
+
+    // EFFECTS: converts this Customer to a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("customerName", customerName);
+        json.put("userID", userID);
+
+        JSONArray eventsArray = new JSONArray();
+        for (Event e : eventList) {
+            eventsArray.put(e.toJson());
+        }
+        json.put("registeredEvents", eventsArray);
+
+        return json;
+    }
 }

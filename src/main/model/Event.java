@@ -2,6 +2,9 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 
 /**
  * Represents an event with general admission tickets.
@@ -115,5 +118,22 @@ public class Event {
         return eventName + " @ " + eventLocation 
             +  " (Capacity: " + eventCapacity 
             +  ", Price: $" + String.format("%.2f", ticketPrice) + ")";
+    }
+
+     // EFFECTS: converts this Event to a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("eventName", eventName);
+        json.put("eventLocation", eventLocation);
+        json.put("eventCapacity", eventCapacity);
+        json.put("ticketPrice", ticketPrice);
+
+        JSONArray customersArray = new JSONArray();
+        for (Customer c : customerList) {
+            customersArray.put(c.getName());
+        }
+        json.put("registeredCustomers", customersArray);
+
+        return json;
     }
 }
