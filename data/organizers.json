@@ -1,0 +1,18 @@
+[
+    {
+        "organizerName": "Hello",
+        "createdEvents": [{
+            "registeredCustomers": [],
+            "ticketPrice": 489,
+            "eventLocation": "gfkgjj",
+            "eventName": "Test",
+            "eventCapacity": 249
+        }],
+        "userID": "105675fb-fcbd-4541-b8e9-313704fa6b08"
+    },
+    {
+        "organizerName": "Test",
+        "createdEvents": [],
+        "userID": "fce4c9ec-272c-4138-b071-15a2827d4c3f"
+    }
+]

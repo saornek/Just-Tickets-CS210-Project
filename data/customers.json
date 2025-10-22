@@ -1,0 +1,11 @@
+[{
+    "registeredEvents": [{
+        "registeredCustomers": [],
+        "ticketPrice": 489,
+        "eventLocation": "gfkgjj",
+        "eventName": "Test",
+        "eventCapacity": 249
+    }],
+    "userID": "b6efdc3d-1e43-443d-87cc-23ecd10df27f",
+    "customerName": "BOb"
+}]

@@ -29,19 +29,19 @@ public class JsonReaderTest {
 
     @Test
     public void testReadOrganizersWithEvents() throws IOException {
-        String jsonContent = "[" +
-                "{" +
-                "\"organizerName\": \"OrgWithEvents\"," +
-                "\"createdEvents\": [" +
-                "{" +
-                "\"eventName\": \"Event1\"," +
-                "\"eventLocation\": \"Loc1\"," +
-                "\"eventCapacity\": 100," +
-                "\"ticketPrice\": 10.5" +
-                "}" +
-                "]" +
-                "}" +
-                "]";
+        String jsonContent = "[" 
+                            + "{" 
+                            + "\"organizerName\": \"OrgWithEvents\","
+                            + "\"createdEvents\": ["
+                            + "{"
+                            + "\"eventName\": \"Event1\","
+                            + "\"eventLocation\": \"Loc1\","
+                            + "\"eventCapacity\": 100,"
+                            + "\"ticketPrice\": 10.5"
+                            + "}"
+                            + "]"
+                            + "}"
+                            + "]";
         String path = "./data/testOrganizersWithEvents.json";
         Files.writeString(Paths.get(path), jsonContent);
 
@@ -59,19 +59,19 @@ public class JsonReaderTest {
 
     @Test
     public void testReadCustomersWithEvents() throws IOException {
-        String jsonContent = "[" +
-                "{" +
-                "\"customerName\": \"CustWithEvents\"," +
-                "\"registeredEvents\": [" +
-                "{" +
-                "\"eventName\": \"EventA\"," +
-                "\"eventLocation\": \"LocA\"," +
-                "\"eventCapacity\": 150," +
-                "\"ticketPrice\": 20.0" +
-                "}" +
-                "]" +
-                "}" +
-                "]";
+        String jsonContent = "["
+                + "{"
+                + "\"customerName\": \"CustWithEvents\","
+                + "\"registeredEvents\": ["
+                + "{"
+                + "\"eventName\": \"EventA\","
+                + "\"eventLocation\": \"LocA\","
+                + "\"eventCapacity\": 150,"
+                + "\"ticketPrice\": 20.0"
+                + "}"
+                + "]"
+                + "}"
+                + "]";
         String path = "./data/testCustomersWithEvents.json";
         Files.writeString(Paths.get(path), jsonContent);
 
