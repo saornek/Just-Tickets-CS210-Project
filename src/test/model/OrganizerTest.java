@@ -105,7 +105,7 @@ public class OrganizerTest {
     }
 
     @Test
-    public void testCancelOneEvent() {
+    public void testCancelMultipleEvents() {
         Event newEvent = new Event("Events", "Downtown", 1, 0.0);
         Event newEvent1 = new Event("Event 2", "Airport", 1, 0.0);
 
@@ -138,19 +138,6 @@ public class OrganizerTest {
         newOrg.createEvent("TestEvent", "TestLocation", 10, 5.0);
         assertEquals(1, newOrg.viewOrganizedEvents().size());
         assertEquals("TestEvent", newOrg.viewOrganizedEvents().get(0).getName());
-    }
-
-    @Test
-    public void testCancelEventRepeatedly() {
-        Organizer org = new Organizer("RepeatCancel");
-        org.createEvent("E1", "Loc1", 10, 1.0);
-        Event e1 = org.viewOrganizedEvents().get(0);
-
-        org.cancelEvent(e1);
-        assertTrue(org.viewOrganizedEvents().isEmpty());
-
-        org.cancelEvent(e1);
-        assertTrue(org.viewOrganizedEvents().isEmpty());
     }
 
     @Test

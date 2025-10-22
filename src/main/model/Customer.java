@@ -7,7 +7,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * This is an example:
  * Represents an future event customer
  * This class models the key tasks of an event customer such as
  * creating/editing/cancelling an event and viewing already organized events.

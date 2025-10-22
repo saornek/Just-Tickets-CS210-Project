@@ -7,7 +7,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * This is an example:
  * Represents an event organizer
  * This class models the key tasks of an event organizer such as
  * viewing and registering created events from a list,
