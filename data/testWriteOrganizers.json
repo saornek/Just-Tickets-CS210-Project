@@ -1,0 +1,42 @@
+[
+    {
+        "organizerName": "Natasha Organizer",
+        "createdEvents": [
+            {
+                "registeredCustomers": [],
+                "ticketPrice": 75,
+                "eventLocation": "UBC",
+                "eventName": "IKB",
+                "eventCapacity": 500
+            },
+            {
+                "registeredCustomers": [],
+                "ticketPrice": 50,
+                "eventLocation": "Vancouver",
+                "eventName": "Tech Expo",
+                "eventCapacity": 300
+            }
+        ],
+        "userID": "903dc934-64b6-435d-864e-df2c17c06c6a"
+    },
+    {
+        "organizerName": "Steve Organizer",
+        "createdEvents": [
+            {
+                "registeredCustomers": [],
+                "ticketPrice": 20,
+                "eventLocation": "Mcdonalds",
+                "eventName": "FreeFries",
+                "eventCapacity": 200
+            },
+            {
+                "registeredCustomers": [],
+                "ticketPrice": 15,
+                "eventLocation": "RiseandShine",
+                "eventName": "FreeIceCream",
+                "eventCapacity": 100
+            }
+        ],
+        "userID": "5d643ede-a4f6-436e-994e-9a6b87f793d0"
+    }
+]

@@ -104,4 +104,81 @@ public class JsonWriterTest {
             fail("IOException should not have been thrown");
         }
     }
+
+    @Test
+    public void testWriteSingleOrganizer() {
+        try {
+            String filename = "./data/testWriteSingleOrganizer.json";
+            JsonWriter writer = new JsonWriter(filename);
+            writer.open();
+            writer.write(organizer1);
+            writer.close();
+
+            java.io.File file = new java.io.File(filename);
+            assertTrue(file.exists());
+            assertTrue(file.length() > 0);
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+            assertTrue(actual.contains("Natasha Organizer"));
+            assertTrue(actual.contains("IKB"));
+        } catch (IOException e) {
+            fail("IOException should not have been thrown");
+        }
+    }
+
+    @Test
+    public void testWriteSingleCustomer() {
+        try {
+            String filename = "./data/testWriteSingleCustomer.json";
+            JsonWriter writer = new JsonWriter(filename);
+            writer.open();
+            writer.write(customer1);
+            writer.close();
+
+            java.io.File file = new java.io.File(filename);
+            assertTrue(file.exists());
+            assertTrue(file.length() > 0);
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+            assertTrue(actual.contains("Bob Customer"));
+            assertTrue(actual.contains("IKB"));
+        } catch (IOException e) {
+            fail("IOException should not have been thrown");
+        }
+    }
+
+    @Test
+    public void testWriteEmptyOrganizerList() {
+        try {
+            String filename = "./data/testWriteEmptyOrganizers.json";
+            JsonWriter writer = new JsonWriter(filename);
+            writer.open();
+            writer.writeOrganizers(Collections.emptyList());
+            writer.close();
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+            // The output should be an empty JSON array: []
+            assertEquals("[]", actual.trim());
+        } catch (IOException e) {
+            fail("IOException should not have been thrown");
+        }
+    }
+
+    @Test
+    public void testWriteEmptyCustomerList() {
+        try {
+            String filename = "./data/testWriteEmptyCustomers.json";
+            JsonWriter writer = new JsonWriter(filename);
+            writer.open();
+            writer.writeCustomers(Collections.emptyList());
+            writer.close();
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+            // The output should be an empty JSON array: []
+            assertEquals("[]", actual.trim());
+        } catch (IOException e) {
+            fail("IOException should not have been thrown");
+        }
+    }
+
 }

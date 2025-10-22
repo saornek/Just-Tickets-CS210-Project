@@ -1,0 +1,42 @@
+[
+    {
+        "registeredEvents": [
+            {
+                "registeredCustomers": ["Bob Customer"],
+                "ticketPrice": 75,
+                "eventLocation": "UBC",
+                "eventName": "IKB",
+                "eventCapacity": 500
+            },
+            {
+                "registeredCustomers": ["Bob Customer"],
+                "ticketPrice": 50,
+                "eventLocation": "Vancouver",
+                "eventName": "Tech Expo",
+                "eventCapacity": 300
+            }
+        ],
+        "userID": "0369bb42-c010-4e4c-bba3-e33a64d9c506",
+        "customerName": "Bob Customer"
+    },
+    {
+        "registeredEvents": [
+            {
+                "registeredCustomers": ["Alice Customer"],
+                "ticketPrice": 20,
+                "eventLocation": "Mcdonalds",
+                "eventName": "FreeFries",
+                "eventCapacity": 200
+            },
+            {
+                "registeredCustomers": ["Alice Customer"],
+                "ticketPrice": 15,
+                "eventLocation": "RiseandShine",
+                "eventName": "FreeIceCream",
+                "eventCapacity": 100
+            }
+        ],
+        "userID": "706dc680-f9ed-46bc-80aa-b421d49687ad",
+        "customerName": "Alice Customer"
+    }
+]
