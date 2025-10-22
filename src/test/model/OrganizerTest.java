@@ -1,9 +1,13 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -118,7 +122,49 @@ public class OrganizerTest {
         assertEquals(orgEventList.size(), organizer.viewOrganizedEvents().size());
         assertEquals(1, organizer.viewOrganizedEvents().size());
         assertEquals(orgEventList.get(0).getName(), organizer.viewOrganizedEvents().get(0).getName());
+    }
 
-        
+    @Test
+    public void testGetNameAndGetID() {
+        assertEquals("Kowalski", organizer.getName());
+        assertNotNull(organizer.getID());
+    }
+
+    @Test
+    public void testCreateEventAndViewOrganizedEvents() {
+        Organizer newOrg = new Organizer("TestOrg");
+        assertTrue(newOrg.viewOrganizedEvents().isEmpty());
+
+        newOrg.createEvent("TestEvent", "TestLocation", 10, 5.0);
+        assertEquals(1, newOrg.viewOrganizedEvents().size());
+        assertEquals("TestEvent", newOrg.viewOrganizedEvents().get(0).getName());
+    }
+
+    @Test
+    public void testCancelEventRepeatedly() {
+        Organizer org = new Organizer("RepeatCancel");
+        org.createEvent("E1", "Loc1", 10, 1.0);
+        Event e1 = org.viewOrganizedEvents().get(0);
+
+        org.cancelEvent(e1);
+        assertTrue(org.viewOrganizedEvents().isEmpty());
+
+        org.cancelEvent(e1);
+        assertTrue(org.viewOrganizedEvents().isEmpty());
+    }
+
+    @Test
+    public void testToJson() {
+        organizer.createEvent("Concert", "Stadium", 100, 20.0);
+        JSONObject json = organizer.toJson();
+
+        assertEquals("Kowalski", json.getString("organizerName"));
+        assertNotNull(json.getString("userID"));
+
+        JSONArray createdEvents = json.getJSONArray("createdEvents");
+        assertTrue(createdEvents.length() >= 1);
+
+        JSONObject firstEventJson = createdEvents.getJSONObject(0);
+        assertEquals("Event", firstEventJson.getString("eventName")); // from setup()
     }
 }

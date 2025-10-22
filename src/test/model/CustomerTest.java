@@ -1,9 +1,12 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -66,5 +69,30 @@ public class CustomerTest {
         registeredEventsList.remove(exampleEvent);
         registeredEventsList.remove(newEvent);
         assertEquals(registeredEventsList, exampleCustomer.getRegisteredEvents());
-    } 
+    }
+
+    @Test
+    public void testUnregisterEventNotRegistered() {
+        exampleCustomer.unregisterFromEvent(exampleEvent);
+        assertTrue(exampleCustomer.getRegisteredEvents().isEmpty());
+    }
+
+    @Test
+    public void testRegisterSameEventMultipleTimes() {
+        exampleCustomer.registerToEvent(exampleEvent);
+        exampleCustomer.registerToEvent(exampleEvent);
+        assertEquals(2, exampleCustomer.getRegisteredEvents().size());
+    }
+
+    @Test
+    public void testToJson() {
+        exampleCustomer.registerToEvent(exampleEvent);
+        JSONObject json = exampleCustomer.toJson();
+
+        assertEquals("Private", json.getString("customerName"));
+        assertEquals(exampleCustomer.getID(), json.getString("userID"));
+
+        JSONArray eventsArray = json.getJSONArray("registeredEvents");
+        assertEquals(1, eventsArray.length());
+    }
 }
