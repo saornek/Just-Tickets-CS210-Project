@@ -3,33 +3,47 @@ package persistence;
 import model.Customer;
 import model.Event;
 import model.Organizer;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
 
-// Citation: Structure modeled after UBC CPSC 210 JsonSerializationDemo
+import static org.junit.jupiter.api.Assertions.*;
 
 public class JsonWriterTest {
 
-    private Organizer organizer;
-    private Customer customer;
+    private Organizer organizer1;
+    private Organizer organizer2;
+    private Customer customer1;
+    private Customer customer2;
 
     @BeforeEach
     public void setup() {
-        organizer = new Organizer("Natasha Organizer");
-        organizer.createEvent("IKB", "UBC", 500, 75.0);
-        organizer.createEvent("Tech Expo", "Vancouver", 300, 50.0);
+        // organizers
+        organizer1 = new Organizer("Natasha Organizer");
+        organizer1.createEvent("IKB", "UBC", 500, 75.0);
+        organizer1.createEvent("Tech Expo", "Vancouver", 300, 50.0);
 
-        customer = new Customer("Bob Customer");
-        Event event1 = new Event("IKB", "UBC", 500, 75.0);
-        Event event2 = new Event("Tech Expo", "Vancouver", 300, 50.0);
-        customer.registerToEvent(event1);
-        customer.registerToEvent(event2);
+        organizer2 = new Organizer("Steve Organizer");
+        organizer2.createEvent("FreeFries", "Mcdonalds", 200, 20.0);
+        organizer2.createEvent("FreeIceCream", "RiseandShine", 100, 15.0);
+
+        // customers
+        customer1 = new Customer("Bob Customer");
+        Event ikb = new Event("IKB", "UBC", 500, 75.0);
+        Event techExpo = new Event("Tech Expo", "Vancouver", 300, 50.0);
+        customer1.registerToEvent(ikb);
+        customer1.registerToEvent(techExpo);
+
+        customer2 = new Customer("Alice Customer");
+        Event fries = new Event("FreeFries", "Mcdonalds", 200, 20.0);
+        Event ice = new Event("FreeIceCream", "RiseandShine", 100, 15.0);
+        customer2.registerToEvent(fries);
+        customer2.registerToEvent(ice);
     }
 
     @Test
@@ -39,38 +53,53 @@ public class JsonWriterTest {
             writer.open();
             fail("Expected FileNotFoundException");
         } catch (FileNotFoundException e) {
-            // expected
+            // expected path
         }
     }
 
     @Test
-    public void testWriteOrganizerToFile() {
+    public void testWriteMultipleOrganizers() {
         try {
-            JsonWriter writer = new JsonWriter("./data/testWriterOrganizer.json");
+            String filename = "./data/testWriteOrganizers.json";
+            JsonWriter writer = new JsonWriter(filename);
             writer.open();
-            writer.write(organizer);
+            writer.writeOrganizers(Arrays.asList(organizer1, organizer2));
             writer.close();
 
-            // Check that file exists and has content
-            java.io.File file = new java.io.File("./data/testWriterOrganizer.json");
+            java.io.File file = new java.io.File(filename);
             assertTrue(file.exists());
             assertTrue(file.length() > 0);
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+
+            assertFalse(actual.isEmpty());
+            assertTrue(actual.contains("Natasha Organizer"));
+            assertTrue(actual.contains("Steve Organizer"));
+
         } catch (IOException e) {
             fail("IOException should not have been thrown");
         }
     }
 
     @Test
-    public void testWriteCustomerToFile() {
+    public void testWriteMultipleCustomers() {
         try {
-            JsonWriter writer = new JsonWriter("./data/testWriterCustomer.json");
+            String filename = "./data/testWriteCustomers.json";
+            JsonWriter writer = new JsonWriter(filename);
             writer.open();
-            writer.write(customer);
+            writer.writeCustomers(Arrays.asList(customer1, customer2));
             writer.close();
 
-            java.io.File file = new java.io.File("./data/testWriterCustomer.json");
+            java.io.File file = new java.io.File(filename);
             assertTrue(file.exists());
             assertTrue(file.length() > 0);
+
+            String actual = new String(Files.readAllBytes(Paths.get(filename)));
+            assertTrue(actual.contains("Bob Customer"));
+            assertTrue(actual.contains("Alice Customer"));
+            assertTrue(actual.contains("FreeFries"));
+            assertTrue(actual.contains("Tech Expo"));
+
         } catch (IOException e) {
             fail("IOException should not have been thrown");
         }
