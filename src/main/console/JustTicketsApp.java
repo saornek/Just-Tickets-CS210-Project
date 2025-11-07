@@ -37,9 +37,7 @@ public class JustTicketsApp {
         customers = new ArrayList<>();
         allEvents = new ArrayList<>();
 
-        loadAllData();
         runJustTickets();
-        saveAllData();
         System.out.println("\nGoodbye!");
     }
 
@@ -59,6 +57,12 @@ public class JustTicketsApp {
                     break;
                 case "a":
                     runAttendee();
+                    break;
+                case "u":
+                    loadAllData();
+                    break;
+                case "s":
+                    saveAllData();
                     break;
                 case "q":
                     keepGoing = false;
@@ -299,12 +303,13 @@ public class JustTicketsApp {
 
     // === DISPLAY HELPERS ===
 
-    // TODO: Add Manual Save and Land. You can just make in the GUI too.
     // EFFECTS: prints main landing menu options to console
     private void displayLanding() {
         System.out.println("\n===Welcome to JustTickets!===");
         System.out.println("\to -> Organizer");
         System.out.println("\ta -> Attendee");
+        System.out.println("\tu -> Upload Previous Data");
+        System.out.println("\ts -> Save Current Data");
         System.out.println("\tq -> Quit");
         System.out.print("Select: ");
     }
