@@ -11,6 +11,17 @@ import model.Organizer;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
+
+/**
+ * Represents the console-based version of the JustTickets application.
+ *
+ * This application manages an event-ticketing system in which organizers can
+ * create, view, and edit events, and attendees can browse and register
+ * for available events. The application reads and writes data to JSON files for
+ * persistence between sessions.
+ * 
+ * */
+
 public class JustTicketsApp {
 
     private Scanner input;
@@ -18,7 +29,9 @@ public class JustTicketsApp {
     private List<Customer> customers;
     private List<Event> allEvents;
 
-    // EFFECTS: Runs the console app
+    // MODIFIES: this
+    // EFFECTS: initializes lists, loads saved data (if present),
+    //          runs the main interactive loop, and saves data on exit
     public JustTicketsApp() {
         organizers = new ArrayList<>();
         customers = new ArrayList<>();
@@ -31,7 +44,7 @@ public class JustTicketsApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: main landing loop
+    // EFFECTS: runs main loop that lets user choose organizer, attendee, or quit
     private void runJustTickets() {
         boolean keepGoing = true;
         input = new Scanner(System.in);
@@ -59,8 +72,9 @@ public class JustTicketsApp {
 
     // === ORGANIZER METHODS ===
 
-    // MODIFIES: this, allEvents
-    // For Organizer login
+    // MODIFIES: this
+    // EFFECTS: logs in an existing organizer or creates a new one,
+    //          and then displays the organizer menu loop
     private void runOrganizer() {
 
         Organizer organizer = organizerLogin();
@@ -91,7 +105,10 @@ public class JustTicketsApp {
         }
     }
 
-    // EFFECTS: creates a new event
+    // REQUIRES: organizer != null
+    // MODIFIES: organizer, allEvents
+    // EFFECTS: prompts user for event details, creates a new event,
+    //          adds it to organizer’s list and to allEvents list
     private void createEvent(Organizer organizer) {
         System.out.print("Event name: ");
         String name = input.next();
@@ -108,7 +125,8 @@ public class JustTicketsApp {
         allEvents.add(createdEvent);
     }
 
-    // EFFECTS: shows all organizer events
+    // REQUIRES: organizer != null
+    // EFFECTS: displays all events created by this organizer
     private void viewMyEvents(Organizer organizer) {
         List<Event> list = organizer.viewOrganizedEvents();
         if (list.isEmpty()) {
@@ -121,8 +139,10 @@ public class JustTicketsApp {
         }
     }
 
-    // MODIFIES: organizer, event
-    // EFFECTS: allows editing a selected event
+    // REQUIRES: organizer != null
+    // MODIFIES: selected Event in organizer’s list
+    // EFFECTS: lets organizer select and edit an event’s name, location,
+    //          capacity, and price
     private void editEvent(Organizer organizer) {
         List<Event> list = organizer.viewOrganizedEvents();
         if (list.isEmpty()) {
@@ -155,12 +175,12 @@ public class JustTicketsApp {
     // === ATTENDEE METHODS ===
 
     // MODIFIES: this
-    // EFFECTS: For Attendee login and subsequent menu processing
+    // EFFECTS: logs in existing attendee or creates new one,
+    //          and then runs attendee interaction loop
     private void runAttendee() {
 
         Customer attendee = customerLogin();
 
-        // Proceed with attendee menu flow using matched or new customer
         boolean keepGoing = true;
         while (keepGoing) {
             displayAttendeeMenu();
@@ -183,8 +203,10 @@ public class JustTicketsApp {
         }
     }
 
+    // REQUIRES: attendee != null
     // MODIFIES: attendee
-    // EFFECTS: displays all available events and allows registering
+    // EFFECTS: displays list of available events, allows attendee
+    //          to register for one
     private void browseAndRegister(Customer attendee) {
         if (allEvents.isEmpty()) {
             System.out.println("No events available.");
@@ -208,7 +230,8 @@ public class JustTicketsApp {
         System.out.println("Registration successful!");
     }
 
-    // EFFECTS: shows attendee’s registered events
+    // REQUIRES: attendee != null
+    // EFFECTS: displays all events attendee is registered for
     private void viewMyRegistrations(Customer attendee) {
         List<Event> my = attendee.getRegisteredEvents();
         if (my == null || my.isEmpty()) {
@@ -253,8 +276,8 @@ public class JustTicketsApp {
     }
 
     // MODIFIES: external files 
-    //          ("./data/organizers.json", "./data/customers.json")
-    // EFFECTS: writes all organizers and customers to JSON
+    //           ("./data/organizers.json", "./data/customers.json")
+    // EFFECTS: saves all organizers and customers to JSON files
     private void saveAllData() {
         try {
             JsonWriter writer = new JsonWriter("./data/organizers.json");
@@ -276,6 +299,8 @@ public class JustTicketsApp {
 
     // === DISPLAY HELPERS ===
 
+    // TODO: Add Manual Save and Land. You can just make in the GUI too.
+    // EFFECTS: prints main landing menu options to console
     private void displayLanding() {
         System.out.println("\n===Welcome to JustTickets!===");
         System.out.println("\to -> Organizer");
@@ -284,6 +309,7 @@ public class JustTicketsApp {
         System.out.print("Select: ");
     }
 
+    // EFFECTS: prints organizer menu options to console
     private void displayOrganizerMenu() {
         System.out.println("\n===Organizer Menu===");
         System.out.println("\tc -> Create Event");
@@ -293,6 +319,7 @@ public class JustTicketsApp {
         System.out.print("Select: ");
     }
 
+    // EFFECTS: prints attendee menu options to console
     private void displayAttendeeMenu() {
         System.out.println("\n===Attendee Menu===");
         System.out.println("\tb -> Browse Events");
