@@ -58,50 +58,33 @@ public class JustTicketsGui extends JFrame {
     // MODIFIES: this
     // EFFECTS: shows splash screen with image and text for 5 seconds
     private void showSplashScreen() {
-        final int DURATION_MS = 5000;
-
         JDialog splash = new JDialog((Frame) null, Dialog.ModalityType.APPLICATION_MODAL);
-        splash.setUndecorated(true);
 
         JPanel content = new JPanel(new BorderLayout());
         content.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(225, 225, 225)),
                 BorderFactory.createEmptyBorder(16, 24, 16, 24)));
-        content.setBackground(Color.WHITE);
 
-        JLabel center;
-        java.net.URL logoUrl = getClass().getResource("logo.png");
-        if (logoUrl != null) {
-            ImageIcon icon = new ImageIcon(logoUrl);
-            Image scaled = icon.getImage().getScaledInstance(220, -1, Image.SCALE_SMOOTH);
-            center = new JLabel(new ImageIcon(scaled), SwingConstants.CENTER);
-        } else {
-            JLabel fallback = new JLabel("🎟️ JustTickets", SwingConstants.CENTER);
-            fallback.setFont(new Font("Arial", Font.BOLD, 28));
-            center = fallback;
-        }
+        ImageIcon icon = new ImageIcon(getClass().getResource("logo.png"));
+        Image scaled = icon.getImage().getScaledInstance(220, -1, Image.SCALE_SMOOTH);
+        JLabel center = new JLabel(new ImageIcon(scaled), SwingConstants.CENTER);
+
         content.add(center, BorderLayout.CENTER);
 
         JPanel south = new JPanel(new BorderLayout());
-        south.setOpaque(false);
 
         JLabel msg = new JLabel("Loading JustTickets…", SwingConstants.CENTER);
         msg.setFont(new Font("SansSerif", Font.PLAIN, 14));
         msg.setBorder(BorderFactory.createEmptyBorder(12, 8, 8, 8));
 
-        JProgressBar bar = new JProgressBar();
-        bar.setIndeterminate(true);
-        bar.setBorderPainted(false);
-
         south.add(msg, BorderLayout.NORTH);
-        south.add(bar, BorderLayout.SOUTH);
         content.add(south, BorderLayout.SOUTH);
 
         splash.setContentPane(content);
         splash.pack();
         splash.setLocationRelativeTo(null);
 
-        new javax.swing.Timer(DURATION_MS, e -> {
+        new javax.swing.Timer(5000, e -> {
             splash.dispose();
             ((javax.swing.Timer) e.getSource()).stop();
         }).start();
@@ -218,7 +201,7 @@ public class JustTicketsGui extends JFrame {
 
         createBtn.addActionListener(e -> createEvent(organizer));
         viewBtn.addActionListener(e -> viewEvents(organizer));
-        editBtn.addActionListener(e -> editEvent(organizer));
+        editBtn.addActionListener(e -> editEventList(organizer));
         backBtn.addActionListener(e -> showLandingPanel());
 
         setContentPane(panel);
@@ -250,10 +233,7 @@ public class JustTicketsGui extends JFrame {
                 double price = Double.parseDouble(priceField.getText());
 
                 organizer.createEvent(name, loc, cap, price);
-                allEvents.add(organizer.viewOrganizedEvents()
-                        .get(organizer.viewOrganizedEvents().size() - 1));
-
-                JOptionPane.showMessageDialog(this, "Event Created Successfully!");
+                allEvents.add(organizer.viewOrganizedEvents().get(organizer.viewOrganizedEvents().size() - 1));
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Invalid input!");
             }
@@ -281,8 +261,8 @@ public class JustTicketsGui extends JFrame {
 
     // REQUIRES: none
     // MODIFIES: this.customers
-    // EFFECTS: lets organizer select and edit event details
-    private void editEvent(Organizer organizer) {
+    // EFFECTS: lets organizer select event for editing details
+    private void editEventList(Organizer organizer) {
         List<Event> list = organizer.viewOrganizedEvents();
         if (list.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No events to edit!");
@@ -303,6 +283,13 @@ public class JustTicketsGui extends JFrame {
             return;
         }
 
+        editEventEdit(organizer, event);
+    }
+
+    // REQUIRES: none
+    // MODIFIES: this.organizer, this.event
+    // EFFECTS: lets organizer edit the selected event 
+    private void editEventEdit(Organizer organizer, Event event) {
         JTextField nameField = new JTextField(event.getName());
         JTextField locField = new JTextField(event.getEventLocation());
         JTextField capField = new JTextField(String.valueOf(event.getCapacity()));
