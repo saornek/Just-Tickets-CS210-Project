@@ -14,7 +14,7 @@ In Buyer mode, users can browse events, select tickets, confirm a purchase/reser
 **Why is this project of interest to me?**\
 I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticketmaster offers a hard experience to users. This project gives me the chance to re-imagine ticketing in a way that that is more user‑friendly and supportive of smaller communities.
 
-### User Stories
+## User Stories
 
 **As an Organizer, I want to**
 * Log in using my credentials, so that I can access my dashboard,
@@ -34,6 +34,20 @@ I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticke
 * Unregister from an event, so that I can cancel my attendance if I change my plans.
 * Sign out in a secure way.
 * I want to load previously registered events from file so that I can resume from where I left off.
+
+## Instructions for End User
+
+* You can view the panel that displays the Xs that have already been added to the Y by clicking “Organizer Login” on the main landing screen, entering the name of an existing organizer, and then selecting “View My Events.” This panel shows all events (Xs) that have already been created for that organizer (Y).
+
+* You can generate the first required action related to the user story “adding multiple Xs to a Y” by clicking “Create Event” in the Organizer Menu. Then, fill in the event details (name, location, capacity, and ticket price) and confirm by pressing OK. This creates and adds a new event (X) to the selected organizer (Y).
+
+* You can generate the second required action related to the user story “adding multiple Xs to a Y” by clicking “Edit Event” in the Organizer Menu. Choose one of the organizer’s existing events from the list and update its details. Alternatively, an attendee can register for multiple events by selecting “Browse & Register” in the Attendee Menu.
+
+* You can locate my visual component by observing the splash screen that appears when the application launches. It displays the JustTickets logo before the main GUI loads. 
+
+* You can save the state of my application by clicking “Save Data” on the main landing screen. This will store all current organizers, customers, and events into JSON files located in the ./data/ directory.
+
+* You can reload the state of my application by clicking “Load Data” on the main landing screen. This will restore all previously saved organizers, customers, and events from the JSON files into the program.
 
 # References
 
