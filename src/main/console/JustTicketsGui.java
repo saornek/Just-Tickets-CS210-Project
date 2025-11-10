@@ -129,33 +129,32 @@ public class JustTicketsGui extends JFrame {
         mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
-        gbc.gridx = 0;
         gbc.gridy = 0;
 
-        JLabel title = new JLabel("Welcome to JustTickets!");
-        title.setFont(new Font("Arial", Font.BOLD, 24));
-        mainPanel.add(title, gbc);
+        mainPanel.add(new JLabel("Welcome to JustTickets!", SwingConstants.CENTER), gbc);
+        ((JLabel) mainPanel.getComponent(0)).setFont(new Font("Arial", Font.BOLD, 24));
 
-        gbc.gridy++;
-        JButton orgBtn = new JButton("Organizer Login");
-        mainPanel.add(orgBtn, gbc);
+        String[] names = {"Organizer Login", "Attendee Login", "Save Data", "Load Data", "Quit"};
+        ActionListener[] actions = {
+                e -> organizerLogin(),
+                e -> attendeeLogin(),
+                e -> saveAllData(),
+                e -> loadAllData(),
+                e -> dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING))
+        };
 
-        gbc.gridy++;
-        JButton attBtn = new JButton("Attendee Login");
-        mainPanel.add(attBtn, gbc);
-
-        gbc.gridy++;
-        JButton quitBtn = new JButton("Quit");
-        mainPanel.add(quitBtn, gbc);
-
-        orgBtn.addActionListener(e -> organizerLogin());
-        attBtn.addActionListener(e -> attendeeLogin());
-        quitBtn.addActionListener(e -> dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING)));
+        for (int i = 0; i < names.length; i++) {
+            gbc.gridy++;
+            JButton b = new JButton(names[i]);
+            b.addActionListener(actions[i]);
+            mainPanel.add(b, gbc);
+        }
 
         setContentPane(mainPanel);
         revalidate();
         repaint();
     }
+
 
     // REQUIRES: non-null name entered by user
     // MODIFIES: this.organizers
