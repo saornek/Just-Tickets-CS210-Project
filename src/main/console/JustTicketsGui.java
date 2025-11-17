@@ -65,7 +65,7 @@ public class JustTicketsGui extends JFrame {
                 BorderFactory.createLineBorder(new Color(225, 225, 225)),
                 BorderFactory.createEmptyBorder(16, 24, 16, 24)));
 
-        ImageIcon icon = new ImageIcon(getClass().getResource("logo.png"));
+        ImageIcon icon = new ImageIcon("data/logo.png");
         Image scaled = icon.getImage().getScaledInstance(220, -1, Image.SCALE_SMOOTH);
         JLabel center = new JLabel(new ImageIcon(scaled), SwingConstants.CENTER);
 
