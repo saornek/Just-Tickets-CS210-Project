@@ -34,17 +34,25 @@ public class Customer {
     // Requires: event != null
     // Modifies: this.registeredEventsList and event
     // Effects: Adds the given event to the list of registered events.
+    // logs to console that Customer registered to a named event.
     public void registerToEvent(Event event) {
         event.registerCustomer(this);
         eventList.add(event);
+
+        EventLog.getInstance().logEvent(
+            new EventForLog("Customer " + customerName + " registered for event: " + event.getName()));
     }
 
     // Requires: event != null
     // Modifies: this.registeredEventsList and event
     // Effects: Removes the given event to the list of registered events.
+    // logs to console that Customer registered to a named event.
     public void unregisterFromEvent(Event event) {
         event.unregisterCustomer(this);
         eventList.remove(event);
+
+        EventLog.getInstance().logEvent(
+            new EventForLog("Customer " + customerName + " unregistered for event: " + event.getName()));
     }
 
     // Effects: Return unique ID for created for organizer object

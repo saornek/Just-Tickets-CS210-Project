@@ -117,6 +117,10 @@ public class JustTicketsGui extends JFrame {
                 } else if (result == JOptionPane.NO_OPTION) {
                     dispose();
                 }
+
+                for (EventForLog event : EventLog.getInstance()) {
+                    System.out.println(event);
+                }
             }
         });
 
@@ -448,10 +452,6 @@ public class JustTicketsGui extends JFrame {
         }
     }
 
-    // === MAIN METHOD ===
+    // Event Log
 
-    // EFFECTS: launches the JustTickets GUI application
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(JustTicketsGui::new);
-    }
 }

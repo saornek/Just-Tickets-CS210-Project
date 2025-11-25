@@ -49,6 +49,36 @@ I was inpired by Ticketmaster, and wanting to improve it. I don't like how Ticke
 
 * You can reload the state of my application by clicking “Load Data” on the main landing screen. This will restore all previously saved organizers, customers, and events from the JSON files into the program.
 
+## Phase 4: Task 2
+
+**Sample event log from a run:**
+
+```bash
+Tue Nov 25 15:37:09 PST 2025
+Organizer Natasha created event: FreeIceCream
+
+Tue Nov 25 15:37:19 PST 2025
+Organizer Natasha edited event: FreeIceCream
+
+Tue Nov 25 15:37:41 PST 2025
+Organizer Bob created event: Fries
+
+Tue Nov 25 15:37:54 PST 2025
+Organizer Bob created event: Test
+
+Tue Nov 25 15:38:04 PST 2025
+Customer Charlie registered for event: FreeIceCream
+
+Tue Nov 25 15:38:18 PST 2025
+Customer SpongeBob registered for event: FreeIceCream
+
+Tue Nov 25 15:38:21 PST 2025
+Customer SpongeBob registered for event: Fries
+
+Tue Nov 25 15:38:24 PST 2025
+Customer SpongeBob registered for event: Test
+```
+
 # References
 
 * The structure of the `JustTickets` console application was inspired by the `TellerApp` example from the UBC's CPSC 210 course. The `TellerApp` provided a clear model for implementing a simple console driven interface using Java's `Scanner` class, which guided the development of this project's user interaction flow.
