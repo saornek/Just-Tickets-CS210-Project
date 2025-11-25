@@ -1,9 +1,10 @@
-// FILE: src/main/model/log/EventLog.java
 package model;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
+
+// Citation: Modeled after UBC CPSC 210 Alarm System
 
 /**
  * Represents a log of events in the system.

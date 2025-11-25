@@ -3,6 +3,8 @@ package model;
 import java.util.Calendar;
 import java.util.Date;
 
+// Citation: Modeled after UBC CPSC 210 Alarm System
+
 /**
  * Represents a log event in the system.
  */

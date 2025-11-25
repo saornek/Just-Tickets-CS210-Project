@@ -113,10 +113,8 @@ public class JustTicketsGui extends JFrame {
                 if (result == JOptionPane.YES_OPTION) {
                     saveAllData();
                     JOptionPane.showMessageDialog(null, "Data saved successfully!");
-                    dispose();
-                } else if (result == JOptionPane.NO_OPTION) {
-                    dispose();
                 }
+                dispose();
 
                 for (EventForLog event : EventLog.getInstance()) {
                     System.out.println(event);
