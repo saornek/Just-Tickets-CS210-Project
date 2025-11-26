@@ -79,6 +79,11 @@ Tue Nov 25 15:38:24 PST 2025
 Customer SpongeBob registered for event: Test
 ```
 
+## Phase 4: Task 3
+If I had more time, I would improve the overall structure of the design by reorganizing some of the main classes. One change would be converting `Event` into an abstract class and then creating specific subclasses such as `SportsEvent`, `ConcertEvent`, or `ClubEvent`. This would allow category-specific behaviour to live in the appropriate subclass while keeping shared attributes and logic in one place. I would also consider introducing a common interface or abstract class for both `Customer` and `Organizer`, since they share several fundamental properties. This would reduce duplication and create a more consistent hierarchy.
+
+Another refactoring I would apply is restructuring event update flows using a cleaner pattern—most likely an Observer-like mechanism. At the moment, the responsibility for updating organizers, customers, and global event lists is handled directly by JustTicketsGUI. If I had more time, I would separate UI logic from data propagation using a proper event-notification structure. This would improve cohesion, reduce coupling between the GUI and model classes, and make the system more robust when editing or cancelling events.
+
 # References
 
 * The structure of the `JustTickets` console application was inspired by the `TellerApp` example from the UBC's CPSC 210 course. The `TellerApp` provided a clear model for implementing a simple console driven interface using Java's `Scanner` class, which guided the development of this project's user interaction flow.
